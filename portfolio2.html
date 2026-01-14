@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ASAD IRFAN CHAUDHRY</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+
+<style>
+:root{
+  --accent:#38bdf8;
+  --text:#e5e7eb;
+}
+.light{
+  --accent:#2563eb;
+  --text:#020617;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:Segoe UI,sans-serif;}
+
+body{
+  color:var(--text);
+  background:radial-gradient(circle at top,#1e3a8a,#020617 65%);
+  overflow-x:hidden;
+  transition:.5s;
+}
+.light{
+  background:radial-gradient(circle at top,#c7d2fe,#f8fafc 65%);
+}
+
+/* GALAXY */
+#galaxy{
+  position:fixed;
+  inset:0;
+  z-index:-2;
+}
+
+/* NAV */
+nav{
+  position:fixed;
+  top:0;
+  width:100%;
+  display:flex;
+  justify-content:space-between;
+  padding:15px 30px;
+  backdrop-filter:blur(15px);
+  background:rgba(0,0,0,.4);
+  z-index:10;
+}
+nav a{
+  color:var(--text);
+  margin:0 12px;
+  text-decoration:none;
+  font-weight:600;
+}
+.toggle{
+  background:var(--accent);
+  color:white;
+  border:none;
+  padding:7px 18px;
+  border-radius:20px;
+  cursor:pointer;
+  box-shadow:0 0 25px var(--accent);
+}
+
+/* HERO */
+.hero{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding-top:110px;
+}
+.hero-card{
+  background:rgba(0,0,0,.45);
+  padding:65px;
+  border-radius:40px;
+  text-align:center;
+  backdrop-filter:blur(18px);
+  box-shadow:0 0 140px rgba(56,189,248,.9);
+  animation:float 6s ease-in-out infinite;
+}
+@keyframes float{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-22px);}
+}
+
+/* PROFILE */
+.hero img{
+  width:260px;
+  height:260px;
+  border-radius:50%;
+  border:6px solid var(--accent);
+  box-shadow:0 0 140px var(--accent);
+  animation:pulse 3s infinite;
+  margin-bottom:30px;
+}
+@keyframes pulse{
+  0%{box-shadow:0 0 45px var(--accent);}
+  50%{box-shadow:0 0 150px var(--accent);}
+  100%{box-shadow:0 0 45px var(--accent);}
+}
+
+.btn{
+  margin-top:25px;
+  padding:14px 36px;
+  background:var(--accent);
+  color:white;
+  border-radius:40px;
+  text-decoration:none;
+  box-shadow:0 0 40px var(--accent);
+  display:inline-block;
+}
+
+/* SECTIONS */
+section{
+  padding:100px 20px;
+  text-align:center;
+}
+
+/* SKILLS */
+.skill{
+  max-width:550px;
+  margin:25px auto;
+  text-align:left;
+}
+.bar{
+  height:17px;
+  background:#020617;
+  border-radius:30px;
+  overflow:hidden;
+}
+.progress{
+  height:100%;
+  width:0;
+  background:linear-gradient(90deg,var(--accent),#60a5fa);
+  box-shadow:0 0 35px var(--accent);
+}
+
+/* PROJECTS */
+.projects{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:35px;
+  max-width:1200px;
+  margin:auto;
+}
+.project{
+  background:rgba(0,0,0,.45);
+  border-radius:30px;
+  overflow:hidden;
+  backdrop-filter:blur(14px);
+  box-shadow:0 0 40px rgba(56,189,248,.5);
+  transition: transform 0.5s ease, box-shadow 0.5s ease;
+  transform-style: preserve-3d;
+  perspective: 1000px;
+  animation: floatProject 6s ease-in-out infinite;
+}
+.project:hover{
+  transform:rotateY(8deg) rotateX(4deg) translateY(-15px);
+  box-shadow:0 0 80px rgba(56,189,248,0.8);
+}
+@keyframes floatProject{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-12px);}
+}
+.project img{
+  width:100%;
+  height:180px;
+  object-fit:cover;
+}
+.project-content{
+  padding:25px;
+}
+.project h3{
+  color:var(--accent);
+}
+.project a{
+  margin-top:10px;
+  display:inline-block;
+  padding:8px 18px;
+  border-radius:25px;
+  background:var(--accent);
+  color:white;
+  text-decoration:none;
+  box-shadow:0 0 25px var(--accent);
+}
+
+/* HELP CENTER */
+.help{
+  max-width:900px;
+  margin:auto;
+  background:rgba(0,0,0,.45);
+  padding:40px;
+  border-radius:30px;
+  backdrop-filter:blur(14px);
+  box-shadow:0 0 50px rgba(56,189,248,.5);
+  text-align:left;
+}
+
+/* SOCIALS */
+.socials{
+  display:flex;
+  justify-content:center;
+  gap:25px;
+  flex-wrap:wrap;
+}
+.socials a{
+  width:65px;
+  height:65px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:26px;
+  color:white;
+  box-shadow:0 0 40px var(--accent);
+  transition:.3s;
+}
+.socials a:hover{transform:scale(1.3);}
+</style>
+</head>
+
+<body>
+
+<canvas id="galaxy"></canvas>
+
+<nav>
+  <strong>ASAD CHAUDHRY</strong>
+  <div>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#help">Help</a>
+    <a href="#contact">Contact</a>
+    <button class="toggle" onclick="toggleTheme()">Theme</button>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-card">
+    <img src="KAUE20321.jpg">
+    <h1>Asad Irfan</h1>
+    <p>Web Developer | HTML • CSS • JS • PHP • MySQL</p>
+    <a class="btn" href="#" download>Download CV</a>
+  </div>
+</div>
+
+<!-- SKILLS -->
+<section id="skills">
+<h2>Skills</h2>
+<div class="skill">HTML5<div class="bar"><div class="progress" data-value="90"></div></div></div>
+<div class="skill">CSS3<div class="bar"><div class="progress" data-value="85"></div></div></div>
+<div class="skill">JavaScript<div class="bar"><div class="progress" data-value="75"></div></div></div>
+<div class="skill">PHP<div class="bar"><div class="progress" data-value="80"></div></div></div>
+<div class="skill">MySQL<div class="bar"><div class="progress" data-value="70"></div></div></div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+<h2>Projects</h2>
+<div class="projects">
+  <div class="project">
+    <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=400&h=300&q=80" alt="3D Portfolio Project">
+    <div class="project-content">
+      <h3>3D Portfolio</h3>
+      <p>Galaxy-themed animated portfolio website with Three.js. Fully interactive with floating animation and starry background.</p>
+      <a href="#" target="_blank">Live Demo</a>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- HELP CENTER -->
+<section id="help">
+<h2>Help Center</h2>
+<div class="help">
+<p>
+Welcome to the Help Center.  
+To customize this portfolio, replace images, project content, and links with your own.  
+Deploy easily using GitHub Pages or Netlify by uploading the project folder.  
+If animations feel heavy, reduce the number of stars in the JavaScript code.  
+For further help, contact me using the social links below.
+</p>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+<h2>Contact</h2>
+<div class="socials">
+  <a href="https://www.tiktok.com/@asadchaudhry.50" target="_blank"><i class="fab fa-tiktok"></i></a>
+  <a href="https://www.instagram.com/asad0_463/" target="_blank"><i class="fab fa-instagram"></i></a>
+  <a href="https://www.facebook.com/profile.php?id=100092562319356" target="_blank"><i class="fab fa-facebook-f"></i></a>
+  <a href="https://www.youtube.com/@AsadIrfanChaudhry463" target="_blank"><i class="fab fa-youtube"></i></a>
+  <a href="https://chat.whatsapp.com/HAsjqsCj5cRDifHyZicgDl" target="_blank"><i class="fab fa-whatsapp"></i></a>
+</div>
+</section>
+
+<script>
+function toggleTheme(){document.body.classList.toggle("light");}
+
+/* GALAXY PARALLAX */
+const c=document.getElementById("galaxy"),ctx=c.getContext("2d");
+function resize(){c.width=innerWidth;c.height=innerHeight;}
+resize();window.onresize=resize;
+
+let mx=0,my=0;
+window.addEventListener("mousemove",e=>{
+  mx=(e.clientX-innerWidth/2)/40;
+  my=(e.clientY-innerHeight/2)/40;
+});
+
+let stars=[...Array(300)].map(()=>({x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*2,o:Math.random()}));
+
+(function animateStars(){
+ ctx.clearRect(0,0,c.width,c.height);
+ stars.forEach(st=>{
+   ctx.fillStyle=`rgba(255,255,255,${Math.abs(Math.sin(st.o+=0.03))})`;
+   ctx.beginPath();
+   ctx.arc(st.x+mx,st.y+my,st.r,0,Math.PI*2);
+   ctx.fill();
+ });
+ requestAnimationFrame(animateStars);
+})();
+
+/* SKILLS */
+const obs=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&(x.target.style.width=x.target.dataset.value+"%")));
+document.querySelectorAll(".progress").forEach(p=>obs.observe(p));
+</script>
+
+</body>
+</html>
